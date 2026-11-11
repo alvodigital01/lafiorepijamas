@@ -603,7 +603,7 @@
     .hero-subtitle {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 400;
-      font-size: 15px;
+      font-size: clamp(10px, 0.9vw, 12px);
       letter-spacing: 0.28em;
       color: #fff;
       text-transform: uppercase;
@@ -617,7 +617,7 @@
     .hero-title {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 900;
-      font-size: clamp(60px, 10vw, 120px);
+      font-size: clamp(38px, 6.5vw, 78px);
       line-height: 0.9;
       letter-spacing: -0.01em;
       color: var(--white);
@@ -1305,6 +1305,7 @@
       flex-direction: column;
     }
 
+    #natal { order: 0; }
     #pijamas-americanos { order: 1; }
     #baby-dolls { order: 2; }
     #alcinhas { order: 3; }
@@ -3134,6 +3135,7 @@
 
       <!-- Desktop nav links -->
       <ul class="nav-links">
+        <li><a href="#natal">Natal</a></li>
         <li><a href="#pijamas-americanos">Americanos</a></li>
         <li><a href="#baby-dolls">Short Dolls</a></li>
         <li><a href="#alcinhas">Alcinhas</a></li>
@@ -3193,7 +3195,8 @@
     </div>
 
     <ul class="drawer-nav">
-      <li><a href="#pijamas-americanos">Americanos</a></li>
+      <li><a href="#natal">Natal</a></li>
+        <li><a href="#pijamas-americanos">Americanos</a></li>
       <li><a href="#baby-dolls">Short Dolls</a></li>
       <li><a href="#alcinhas">Alcinhas</a></li>
       <li><a href="#conjuntos-tshirts">T-shirts</a></li>
@@ -3222,8 +3225,8 @@
   <section class="hero" id="inicio">
     <div class="hero-bg">
       <picture>
-        <source media="(max-width: 900px)" srcset="assets/images/banners/bannermobile.jpg" />
-        <img src="assets/images/banners/bannerpc.jpg" alt="Hero La Fiore Pijamas" />
+        <source media="(max-width: 900px)" srcset="assets/images/banners/banner-natal-mobile-v2.jpg" />
+        <img src="assets/images/banners/banner-natal-desktop.jpg" alt="La Fiore Pijamas de Natal" />
       </picture>
     </div>
 
@@ -3255,7 +3258,26 @@
        PRODUTOS — Pijamas
   ══════════════════════════════════════ -->
   <div class="catalog-sections">
-  <section class="products-section" id="pijamas-americanos">
+  <section class="products-section" id="natal" aria-labelledby="natalTitle">
+    <div class="products-header">
+      <h2 class="products-title" id="natalTitle">Pijamas de Natal</h2>
+      <p class="products-subtitle">Pijamas para celebrar em família.</p>
+    </div>
+    <div class="products-group">
+      <div class="products-viewport" id="natalViewport">
+        <div class="products-track" id="natalTrack"></div>
+      </div>
+      <div class="products-footer">
+        <div class="progress-bar-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="natalFill"></div></div></div>
+        <div class="products-arrows">
+          <button class="arrow-btn" id="natalPrev" aria-label="Produto de Natal anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="arrow-btn" id="natalNext" aria-label="Próximo produto de Natal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products-section collection-section--white" id="pijamas-americanos">
 
   <div class="products-header">
     <h2 class="products-title">PIJAMAS AMERICANOS</h2>
@@ -3311,7 +3333,7 @@
 
 </section>
 
-<section class="products-section" id="alcinhas">
+<section class="products-section collection-section--white" id="alcinhas">
 
   <div class="products-header">
     <h2 class="products-title">PIJAMAS DE ALCINHAS</h2>
@@ -3374,7 +3396,7 @@
 
 </section>
 
-<section class="products-section collection-section--white" id="tech-modal">
+<section class="products-section" id="tech-modal">
 
   <div class="products-header">
     <h2 class="products-title">Pijamas Masculinos</h2>
@@ -3414,7 +3436,7 @@
   </div>
 </section>
 
-<section class="products-section collection-section--white" id="conjuntos-tshirts">
+<section class="products-section" id="conjuntos-tshirts">
   <div class="products-header">
     <h2 class="products-title">CONJUNTO T-SHIRTS</h2>
   </div>
@@ -3432,7 +3454,7 @@
   </div>
 </section>
 
-<section class="products-section" id="conjuntos-suede">
+<section class="products-section collection-section--white" id="conjuntos-suede">
   <div class="products-header">
     <h2 class="products-title">MANGA LONGA</h2>
   </div>
@@ -5108,7 +5130,7 @@
             <div class="prod-info">
               <p class="prod-name">${product.name}</p>
               ${priceHtml}
-              <p class="prod-installment">${product.installment || ''}</p>
+              ${product.installment ? `<p class="prod-installment">${product.installment}</p>` : ''}
             </div>
           </div>
         `;
@@ -5145,6 +5167,131 @@
       accessoriesCollection.products = [...kits, ...mixedAccessories];
     }
 
+    collectionData.unshift({
+  "trackId": "natalTrack",
+  "products": [
+    {
+      "name": "Papai Noel",
+      "images": [
+        "imagensnovas01/14.webp",
+        "imagensnovas01/13.webp"
+      ],
+      "price": "R$ 109,90",
+      "installment": "",
+      "description": [
+        "Modelo Alcinha da coleção Natal.",
+        "Kit Família — Consultar valores pelo WhatsApp."
+      ],
+      "details": [
+        "<strong>Modelo individual:</strong> Modelo Alcinha — R$ 109,90",
+        "<strong>Kit Família:</strong> Consultar valores"
+      ],
+      "priceOld": "R$ 139,90"
+    },
+    {
+      "name": "Urso Polar",
+      "images": [
+        "assets/images/produtos/femininos/alcinhas/natal-urso-polar.png",
+        "imagensnovas01/12.webp"
+      ],
+      "price": "R$ 109,90",
+      "installment": "",
+      "description": [
+        "Modelo Alcinha da coleção Natal.",
+        "Kit Família — Consultar valores pelo WhatsApp."
+      ],
+      "details": [
+        "<strong>Modelo individual:</strong> Modelo Alcinha — R$ 109,90",
+        "<strong>Kit Família:</strong> Consultar valores"
+      ],
+      "priceOld": "R$ 139,90"
+    },
+    {
+      "name": "Chocolate com Urso Polar",
+      "images": [
+        "imagensnovas01/10.webp",
+        "imagensnovas01/11.webp"
+      ],
+      "price": "R$ 119,90",
+      "installment": "",
+      "description": [
+        "Camiseta e bermuda da coleção Natal.",
+        "Kit Família Bermuda — Consultar valores pelo WhatsApp."
+      ],
+      "details": [
+        "<strong>Modelo individual:</strong> Camiseta e bermuda — R$ 119,90",
+        "<strong>Kit Família Bermuda:</strong> Consultar valores"
+      ],
+      "priceOld": "R$ 149,90"
+    },
+    {
+      "name": "Xadrez Verde",
+      "images": [
+        "imagensnovas01/6.webp",
+        "imagensnovas01/9.webp",
+        "imagensnovas01/8.webp"
+      ],
+      "price": "R$ 119,90",
+      "installment": "",
+      "description": [
+        "Camiseta e bermuda da coleção Natal.",
+        "Kit Família Bermuda — Consultar valores pelo WhatsApp.",
+        "Kit Família Calça — Consultar valores pelo WhatsApp."
+      ],
+      "details": [
+        "<strong>Modelo individual:</strong> Camiseta e bermuda — R$ 119,90",
+        "<strong>Kit Família Bermuda:</strong> Consultar valores",
+        "<strong>Kit Família Calça:</strong> Consultar valores"
+      ],
+      "priceOld": "R$ 149,90"
+    },
+    {
+      "name": "Verde liso com Xadrez Verde",
+      "images": [
+        "imagensnovas01/7.webp",
+        "imagensnovas01/5.webp",
+        "imagensnovas01/4.webp"
+      ],
+      "price": "R$ 119,90",
+      "installment": "",
+      "description": [
+        "Camiseta e bermuda da coleção Natal.",
+        "Kit Família Bermuda — Consultar valores pelo WhatsApp.",
+        "Kit Família Calça — Consultar valores pelo WhatsApp."
+      ],
+      "details": [
+        "<strong>Modelo individual:</strong> Camiseta e bermuda — R$ 119,90",
+        "<strong>Kit Família Bermuda:</strong> Consultar valores",
+        "<strong>Kit Família Calça:</strong> Consultar valores"
+      ],
+      "priceOld": "R$ 149,90"
+    },
+    {
+      "name": "Preto liso com Xadrez Vermelho",
+      "images": [
+        "imagensnovas01/1.webp",
+        "imagensnovas01/3.webp",
+        "imagensnovas01/2.webp"
+      ],
+      "price": "R$ 119,90",
+      "installment": "",
+      "description": [
+        "Camiseta e bermuda da coleção Natal.",
+        "Kit Família Bermuda — Consultar valores pelo WhatsApp.",
+        "Kit Família Calça — Consultar valores pelo WhatsApp."
+      ],
+      "details": [
+        "<strong>Modelo individual:</strong> Camiseta e bermuda — R$ 119,90",
+        "<strong>Kit Família Bermuda:</strong> Consultar valores",
+        "<strong>Kit Família Calça:</strong> Consultar valores"
+      ],
+      "priceOld": "R$ 149,90"
+    }
+  ]
+});
+
+    const alcinhas = collectionData.find(item => item.trackId === 'alcinhasTrack');
+    alcinhas.products = alcinhas.products.filter(product => !['Alcinha Natal Urso Polar', 'Alcinha Natal Papai Noel'].includes(product.name));
     collectionData.forEach(renderCollectionCards);
 
     // Alcinhas carousel
@@ -5439,6 +5586,7 @@
       updateUI();
     }
 
+    initAmericanProductsCarousel('natalViewport', 'natalTrack', 'natalFill', 'natalPrev', 'natalNext');
     initAmericanProductsCarousel('productsViewport', 'productsTrack', 'progressFill', 'prodPrev', 'prodNext');
     initAmericanProductsCarousel('longProductsViewport', 'longProductsTrack', 'longProductsFill', 'longProductsPrev', 'longProductsNext');
     initAmericanProductsCarousel('tshirtsViewport', 'tshirtsTrack', 'tshirtsFill', 'tshirtsPrev', 'tshirtsNext');
@@ -6183,7 +6331,7 @@
 
       // 8. Nav link ativo conforme seção visível
       const navLinkEls = document.querySelectorAll('.nav-links a, .drawer-nav a[href^="#"]');
-      const sectIds    = ['inicio', 'pijamas-americanos', 'baby-dolls', 'conjuntos-tshirts', 'conjuntos-suede', 'pijamas-infantil', 'produtos-personalizados', 'tech-modal', 'colecoes', 'acessorios', 'alcinhas', 'sob-medida', 'faq', 'contato'];
+      const sectIds    = ['inicio', 'natal', 'pijamas-americanos', 'baby-dolls', 'conjuntos-tshirts', 'conjuntos-suede', 'pijamas-infantil', 'produtos-personalizados', 'tech-modal', 'colecoes', 'acessorios', 'alcinhas', 'sob-medida', 'faq', 'contato'];
 
       window.addEventListener('scroll', () => {
         let current = '';
